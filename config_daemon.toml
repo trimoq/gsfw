@@ -1,0 +1,33 @@
+[socket]
+path = "/tmp/firewall/uds.sock"
+allowed_uid = 1_000
+allowed_gid = 1_000
+owner_uid = 1_000
+owner_gid = 1_000
+mask = 1                # todo
+
+[socket.crypto]
+# better change that before deployment
+secret_key = "BASE64_ENCODED_KEY"
+identity = "gsfw"
+
+[firewall]
+table = "filter"
+jump_chain = "gsfwd"
+filter_chain_prefix = "gsfwd"
+
+[rules]
+allow_ipv4 = true
+allow_ipv6 = true
+
+[[rules.service]]
+name = "minecraft"
+protocol = "Tcp"
+ports = [9000, 8000]
+
+[[rules.service]]
+name = "valheim"
+protocol = "Tcp"
+ports = [7000]
+
+

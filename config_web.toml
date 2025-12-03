@@ -1,0 +1,36 @@
+[core]
+
+[firewall.Gsfwd]
+path = "/tmp/firewall/uds.sock"
+
+[firewall.Gsfwd.crypto]
+secret_key = "BASE64_ENCODED_KEY"
+identity = "gsfw"
+
+
+[[core.services]]
+name = "minecraft"
+roles = ["mod"]
+icon = "mdi-pickaxe"
+
+[[core.services]]
+name = "valheim"
+roles = ["mod"]
+icon = "mdi-sail-boat"
+
+[web]
+title = "GSFW"
+secure_cookies = false
+listen_address = "[::]:8080"
+any_cors = true
+trace = false
+
+[authentication]
+app_url = "http://localhost:8080"
+issuer = "https://your-idp.exapmle.com/realms/your-realm"
+client_id = "firewall"
+client_secret = "your-secret-client-id"
+
+[authorization]
+role_prefix = "gsfw_"
+mandatory_role = "player"

@@ -1,0 +1,12 @@
+
+How to use and output
+
+➜  gsfw git:(main) ✗ wrk -c 64 -t 8 -s load.lua http://localhost:8080/service/0/
+Running 10s test @ http://localhost:8080/service/0/
+  8 threads and 64 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     4.27ms    1.34ms  45.56ms   86.98%
+    Req/Sec     1.90k   111.16     2.15k    88.00%
+  151123 requests in 10.02s, 32.86MB read
+Requests/sec:  15087.87
+Transfer/sec:      3.28MB

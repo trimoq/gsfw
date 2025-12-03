@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/vuetify@3.3.23/dist/vuetify.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vuetify@3.3.23/dist/vuetify.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <v-app>
+      <!-- Header -->
+      <v-app-bar color="primary" density="compact">
+        <v-app-bar-title>{{ state.title }}</v-app-bar-title>
+        <v-spacer></v-spacer>
+        <span class="text-caption mr-4">IP: {{state.ip}}</span>
+        
+        <v-menu>
+          <template v-slot:activator="{ props }">
+            <v-btn prepend-icon="mdi-account" v-bind="props">{{state.username}}</v-btn>
+          </template>
+          <v-list>
+            <v-list-item title="Logout" @click="logout"></v-list-item>
+          </v-list>
+        </v-menu>
+      </v-app-bar>
+
+      <!-- Main Content -->
+      <v-main>
+        <v-container class="mx-auto" style="max-width: 800px">
+          <v-list lines="two">
+            <v-list-item 
+              v-for="item in state.services" 
+              :key="item.name" 
+              :title="item.name" 
+              :subtitle="item.description"
+              :prepend-icon="item.icon">
+              <template v-slot:append>
+                <!-- <v-switch v-model="item.active" color="primary" hide-details></v-switch> -->
+                <v-switch 
+                    v-model="item.active" 
+                    :loading="item.loading" 
+                    :disabled="item.loading"
+                    @update:model-value="toggle(item)"
+                    color="accent" 
+                    hide-details
+                ></v-switch>
+              </template>
+            </v-list-item>
+          </v-list>
+        </v-container>
+        <v-snackbar v-model="error" color="error">Operation failed</v-snackbar>
+      </v-main>
+    </v-app>
+  </div>
+
+  <script>
+    const { createApp, ref, onMounted } = Vue;
+    const { createVuetify } = Vuetify;
+
+
+    const myCustomLightTheme = {
+        dark: true,
+        colors: {
+            "background": "#121212",
+            "surface": "#212121",
+            "primary": "#505050",
+            "secondary": "#607d8b",
+            "accent": "#009688",
+            "error": "#e91e63",
+            "warning": "#ff5722",
+            "info": "#2196f3",
+            "success": "#4caf50"
+        },
+        variables: {
+            'border-color': '#000000',
+            'border-opacity': 0.12,
+            'high-emphasis-opacity': 0.87,
+            'medium-emphasis-opacity': 0.60,
+            'disabled-opacity': 0.38,
+            'idle-opacity': 0.04,
+            'hover-opacity': 0.04,
+            'focus-opacity': 0.12,
+            'selected-opacity': 0.08,
+            'activated-opacity': 0.12,
+            'pressed-opacity': 0.12,
+            'dragged-opacity': 0.08,
+            'theme-kbd': '#212529',
+            'theme-on-kbd': '#FFFFFF',
+            'theme-code': '#F5F5F5',
+            'theme-on-code': '#000000',
+        }
+    }
+
+    const vuetify = createVuetify({
+        theme: {
+        defaultTheme: 'myCustomLightTheme',
+        themes: {
+        myCustomLightTheme,
+        },
+    },
+    });
+
+    createApp({
+      setup() {
+        
+        const state = ref({
+          title: 'Loading...',
+          ip: '...',
+          username: '...',
+          services: []
+        });
+
+        const error = ref(false);
+
+        const toggle = async (item) => {
+          item.loading = true;
+          try {
+            const res = await fetch(`/service/${item.id}/`, {
+              method: item.active ? 'POST' : 'DELETE',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: item.name })
+            });
+            if (!res.ok) throw new Error();
+          } catch (e) {
+            item.active = !item.active; // Revert state
+            error.value = true;
+          } finally {
+            item.loading = false;
+          }
+        };
+
+        onMounted(async () => {
+          try {
+            const res = await fetch('/summary');
+            state.value = await res.json();
+          } catch (e) { console.error('Fetch error:', e); }
+        });
+
+        const logout = async () => {
+          window.location.href = '/logout';
+        };
+
+        return { state, toggle, error , logout};
+      }
+    }).use(vuetify).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[package]
+name = "gsfw_cli"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gsfw_api = {path="../gsfw_api"}
+gsfw_crypto = {path="../gsfw_crypto"}
+gsfw_codec = {path="../gsfw_codec"}
+
+serde = { version = "1.0", features = ["derive"] }
+rmp-serde = "1.1"
+
+toml = "0.9.5"
+anyhow = "1.0.99"
+clap = { version = "4.5.53", features = ["derive"] }

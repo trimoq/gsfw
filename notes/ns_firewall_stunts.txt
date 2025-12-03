@@ -1,0 +1,22 @@
+
+sudo ip netns add netnstest
+sudo ip link add veth0 type veth peer name ceth0
+sudo ip link set ceth0 netns netnstest
+
+sudo ip netns exec netnstest ip link set ceth0 up
+sudo ip netns exec netnstest ip addr add 172.12.0.12/24 dev ceth0
+sudo ip addr add 172.12.0.11/24 dev veth0
+sudo nsenter --net=/var/run/netns/netnstest /bin/bash
+
+
+// local redirect
+sudo iptables -t nat -I OUTPUT -p tcp -o lo --dport 7000 -j REDIRECT --to-ports 8000
+
+
+// into the namespace
+sudo iptables -t nat -A OUTPUT -p tcp -d 192.168.178.21 --dport 7000 -j DNAT --to-destination 172.12.0.12:9666
+sudo iptables -t nat -A POSTROUTING -p tcp -d 172.12.0.12 --dport 80 -j SNAT --to-source 172.12.0.11
+
+
+...
+sudo nsenter --net=/var/run/netns/netnstest ./target/release/firewall-service

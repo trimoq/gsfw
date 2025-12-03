@@ -1,0 +1,28 @@
+[package]
+name = "gsfwd"
+
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+gsfw_crypto = {path="../gsfw_crypto"}
+gsfw_api = {path="../gsfw_api"}
+gsfw_codec = {path="../gsfw_codec"}
+
+serde = { version = "1.0", features = ["derive"] }
+rmp-serde = "1.1"
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11.8"
+nftnl = { version="0.7.0", features = ["nftnl-1-1-2"] }
+mnl = "0.2.2"
+ipnetwork = "0.21.1"
+tokio = { version = "1.47.1", features = ["full"] }
+anyhow = "1.0.99"
+toml = "0.9.5"
+thiserror = "2.0.16"
+tokio-openssl = "0.6.5"
+
+[lints]
+workspace = true

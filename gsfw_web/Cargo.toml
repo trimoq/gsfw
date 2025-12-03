@@ -1,0 +1,28 @@
+[package]
+name = "gsfw_web"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8",  features = ["macros"] }
+tracing = "0.1.37"
+tracing-subscriber = {version= "0.3.20", features=["env-filter"]}
+serde = "=1.0.226"
+tokio = { version = "1.47.1", features = ["full"] }
+openidconnect = "3.5.0"
+env_logger = "0.11.8"
+url = "2.5.7"
+toml = "0.9.5"
+anyhow = "1.0.99"
+clap = {version="4.5.53", features=["derive", "env"]}
+
+axum-oidc = { version = "0.6.0"}
+tower = {version = "0.5", features = ["limit"]}
+tower-http = {version = "0.5", features = ["trace", "cors", "fs"]}
+tower-sessions = "0.14"
+
+gsfw_api = {path="../gsfw_api"}
+gsfw_codec = {path="../gsfw_codec"}
+gsfw_crypto = {path="../gsfw_crypto"}
+openssl = "0.10"
+tokio-openssl = "0.6.5"
